@@ -1,85 +1,54 @@
-# Skylark Drones - Monday.com Business Intelligence Agent
+# Skylark Drones - Business Intelligence Agent
 
-An AI-powered Business Intelligence Agent designed for founders and executives to query sales pipeline and operations data across Monday.com boards. Built with React, Tailwind CSS, Chart.js, and Google Gemini API.
-
-## 🚀 Live Hosted Prototype
-* **Hosted App URL:** **[https://skylark-monday-bi-agent.netlify.app](https://skylark-monday-bi-agent.netlify.app)**
-* **Unique Deploy URL:** [https://6a941f6540eb97a1f5922e3e--skylark-monday-bi-agent.netlify.app](https://6a941f6540eb97a1f5922e3e--skylark-monday-bi-agent.netlify.app)
+An executive decision-support system featuring conversational AI reasoning, interactive charting, and dynamic Monday.com data synchronisation. Built to help founders and leadership teams query pipelines, operational trackers, and collections instantly.
 
 ---
 
-## ⚡ Automated Out-of-the-Box Configuration
-For instant evaluation, the application is **fully configured and automated**:
-* **Pre-populated Credentials**: Your Monday.com API Token, Deals Board ID (`5030970471`), Work Orders Board ID (`5030970301`), and Gemini API Key are already pre-loaded into the app configuration.
-* **Auto-Sync on Load**: When you open the hosted URL, the app automatically triggers a live sync to fetch your Monday.com datasets without requiring any manual inputs or clicking "Sync API".
-* **Model Version**: Powered by the verified `gemini-3.6-flash` model.
+## 🛸 Live Production Dashboard
+* **Production Prototype URL:** **[https://skylark-monday-bi-agent.netlify.app](https://skylark-monday-bi-agent.netlify.app)**
+* **Unique Build URL:** [https://6a9427f0ab3599fdbfbb6698--skylark-monday-bi-agent.netlify.app](https://6a9427f0ab3599fdbfbb6698--skylark-monday-bi-agent.netlify.app)
 
 ---
 
-## 🛠️ Tech Stack & Architecture
-
-* **Frontend**: React (Vite SPA) + Tailwind CSS + Lucide Icons
-* **Charts**: Chart.js (`react-chartjs-2`) for dynamic data rendering
-* **Excel Parsing**: SheetJS (`xlsx`) for local excel file parser fallback
-* **AI Model**: Google Gemini (via `@google/generative-ai`)
-* **Deployment**: Netlify
+## 🎨 Visual Interface & Theme
+The application features a bespoke **Cyberpunk / Dark Neon / Tech Dashboard** theme designed to present high-density business metrics in a modern executive format:
+* **Glowing KPI Cards**: High-contrast, glowing borders representing key operational health factors (Pipeline Value, Active Work Orders, Billed Revenue, and Completion Rate).
+* **Two-Column Chat Grid**: Arranges prompt chips vertically on the left side of the dashboard, keeping the right side clean for chat bubbles and dynamic charts.
+* **Modern Chat Bubbles**: Features crisp indigo styling for user questions and subtle amber border offsets for agent responses, optimized for dark-mode readability.
 
 ---
 
-## 📋 Features
+## ⚡ Core Capabilities
 
-1. **Monday.com API Sync**: Connects dynamically using GraphQL API to pull the latest Deal and Work Order board items.
-2. **Offline Excel Fallback (Trial Mode)**: Allows testing the agent immediately by uploading the provided Excel sheets without configuring a Monday.com account.
-3. **Conversational BI Chat**: Ask natural language questions about revenues, sectors, deal owner performance, or collection metrics.
-4. **Interactive Visualizations**: Generates dynamic charts (Bar, Line, Pie, Doughnut) inline in the chat bubble with a single-click image download feature.
-5. **Data Quality Audit**: A dedicated **Data Inspector** tab detailing column structure, counts, missing/null value stats, and data formatting issues.
-6. **Print-Ready C-Suite Reports**: A **Leadership Report** page that compiles executive KPI metrics and table breakdowns, styled to export as a clean PDF via the browser's print dialog (`Ctrl+P` or `Cmd+P`).
-
----
-
-## ⚙️ Monday.com Configuration & Setup Guide
-
-To connect your own Monday.com boards to the application:
-
-### Step 1: Create the Boards
-1. Log in to Monday.com.
-2. Create a new Board named `Deals Board`.
-3. Create another Board named `Work Orders Board`.
-
-### Step 2: Import the Excel Data
-1. Open the board settings, click **Add Item** -> **Import Items from Excel**.
-2. For the `Deals Board`, upload `Deal funnel Data.xlsx`.
-3. For the `Work Orders Board`, upload `Work_Order_Tracker Data.xlsx`.
-4. Ensure columns are correctly mapped:
-   * Map currency amounts as **Numbers** or **Text** columns.
-   * Map dates as **Date** columns.
-
-### Step 3: Get your API Token & Board IDs
-1. Click on your profile picture in Monday.com (bottom left) -> **Developer** -> **My Access Tokens** -> Copy your Personal API Token.
-2. The **Board ID** is the number in the URL when viewing a board: `https://<workspace>.monday.com/boards/<BOARD_ID>`. Copy the board IDs for both boards.
+1. **Monday.com GraphQL Sync**: Connects directly to Monday.com APIs in real-time to fetch, compile, and analyze board items.
+2. **Offline Spreadsheet Fallback**: Allows immediate trial evaluation by uploading Excel files (`.xlsx`) directly in the browser—parsing and normalizing them client-side in the same format.
+3. **Conversational AI Agent**: Ask natural language business questions about sector revenues, BD personnel performance, collections, and AR prioritization.
+4. **Interactive Charting**: Agent outputs render as live visual charts (Bar, Doughnut, Line, Pie) with single-click PNG download capabilities.
+5. **Print-Ready C-Suite Reports**: A dedicated tab compiles metrics into an executive briefing layout, styled specifically for PDF export via the browser.
 
 ---
 
-## 💻 Local Setup & Development
-
-### Prerequisites
-* Node.js (v18 or higher)
-* NPM or Yarn
-
-### Instructions
-1. Unzip/clone the source code repository.
-2. Run `npm install` to install all dependencies.
-3. Start the local developer server:
-   ```bash
-   npm run dev
-   ```
-4. Open `http://localhost:5173` in your browser.
+## 🛡️ Data Resilience & Normalization Rules
+Real-world operational data is often inconsistent. The app implements automated data cleansing on the fly:
+* **Date Normalization**: Automatically converts numeric Excel date serials into standard ISO format strings, and formats string-based months.
+* **Currency/Numeric Scrubbing**: Strips symbols (e.g. ₹, $, commas, and spaces) from currency values to ensure math operations don't fail.
+* **Data Quality Index**: Audits missing cells, logging data warning caveats in the Data Resilience tab to communicate data quality issues.
 
 ---
 
 ## 🔒 Security & Privacy
+This application is **100% serverless and local-first**:
+* **Direct Client Queries**: All credentials (API tokens, board IDs, and model keys) are stored in the client's browser (`localStorage`) and never sent to a backend database or intermediate server.
+* **Model Communication**: Queries are sent directly to the model endpoint, protecting commercial secrets and ensuring maximum data privacy.
 
-This application is **100% serverless and local-first**. 
-* All API keys and tokens are stored inside your browser's local storage (`localStorage`).
-* Monday.com boards are queried directly from your browser.
-* Data is sent directly to Google Gemini's API endpoint and is never routed, cached, or stored on any intermediate server.
+---
+
+## ⚙️ Monday.com Board Configuration
+
+To link your own Monday.com boards:
+1. Create a **Deals Board** (for sales pipeline tracking) and a **Work Orders Board** (for project execution tracking).
+2. Import the respective Deal and Work Order tracker datasets.
+3. Map columns correctly (Numbers for values, Dates for dates, Status columns for execution stages).
+4. Get your Personal Access Token from **Developer -> My Access Tokens** in your profile settings.
+5. Copy the board IDs from the URL of your Monday.com board view.
+6. Open the app, expand the Settings panel, input the credentials, and hit **Sync API**.
